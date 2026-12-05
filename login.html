@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Access | OTIMO NEXUS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<main class="auth-page">
+
+    <!-- background -->
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="aurora aurora-three"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="auth-layout">
+
+        
+
+        <!-- ============ RIGHT: LOGIN ============ -->
+        <section class="auth-panel">
+
+            <!-- THE LOGO SITS BEHIND THE LOGIN FORM -->
+            <div class="logo-backdrop" aria-hidden="true">
+                <span class="logo-orbit"></span>
+                <img src="images\otimo-logo-preview.png" alt="">
+            </div>
+
+            <div class="auth-card" id="auth-card">
+
+                <div class="auth-header">
+                    <h2 id="auth-title">Welcome back</h2>
+                    <p id="auth-subtitle">Sign in to continue your journey.</p>
+                </div>
+
+                <div class="auth-tabs" id="auth-tabs">
+                    <button type="button" class="auth-tab active" id="signin-tab">Sign in</button>
+                    <button type="button" class="auth-tab" id="signup-tab">Create account</button>
+                    <div class="tab-indicator"></div>
+                </div>
+
+                <form id="auth-form" novalidate>
+
+                    <div class="form-group hidden-field" id="name-group">
+                        <label for="full-name">Full name</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+                            </span>
+                            <input type="text" id="full-name" name="full_name" placeholder="Enter your full name" autocomplete="name">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+                            </span>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="password">Password</label>
+                            <a href="#" id="forgot-password">Forgot password?</a>
+                        </div>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V8a4 4 0 0 1 8 0v2"/></svg>
+                            </span>
+                            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                            <button type="button" class="password-toggle" data-target="password">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group hidden-field" id="confirm-group">
+                        <label for="confirm-password">Confirm password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                            </span>
+                            <input type="password" id="confirm-password" name="confirm_password" placeholder="Repeat your password" autocomplete="new-password">
+                            <button type="button" class="password-toggle" data-target="confirm-password">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="remember-row" id="remember-row">
+                        <label class="remember-label">
+                            <input type="checkbox" id="remember-me">
+                            <span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span>
+                            <span>Keep me signed in</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="auth-submit" id="auth-submit">
+                        <span class="spinner"></span>
+                        <span id="submit-text">Sign in</span>
+                        <span class="submit-arrow">&rarr;</span>
+                    </button>
+
+                    <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+                </form>
+
+                <p class="auth-footer" id="switch-text">
+                    New to OTIMO NEXUS?
+                    <button type="button" id="switch-auth">Create an account</button>
+                </p>
+
+            </div>
+
+            <p class="copyright">&copy; <span id="year"></span> OTIMO NEXUS &nbsp;|&nbsp; Beyond the digital frontier</p>
+        </section>
+
+    </div>
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="Login.js"></script>
+</body>
+</html>
