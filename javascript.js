@@ -1410,3 +1410,59 @@ if (bookingForm) {
     });
 
 }
+
+/* =========================================
+   OTIMO NEXUS | PORTFOLIO IMAGE LAZY LOADING
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const portfolioImages = document.querySelectorAll(
+        "#portfolio .portfolio-visual[data-bg]"
+    );
+
+    // Check browser support
+    if ("IntersectionObserver" in window) {
+
+        const imageObserver = new IntersectionObserver(
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        const element = entry.target;
+                        const imagePath = element.dataset.bg;
+
+                        // Load the portfolio image
+                        element.style.backgroundImage =
+                            `url("${imagePath}")`;
+
+                        // Stop observing after loading
+                        observer.unobserve(element);
+                    }
+
+                });
+
+            },
+            {
+                rootMargin: "300px 0px",
+                threshold: 0.01
+            }
+        );
+
+        portfolioImages.forEach(image => {
+            imageObserver.observe(image);
+        });
+
+    } else {
+
+        // Fallback for older browsers
+        portfolioImages.forEach(image => {
+            image.style.backgroundImage =
+                `url("${image.dataset.bg}")`;
+        });
+
+    }
+
+});

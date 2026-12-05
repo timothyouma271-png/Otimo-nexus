@@ -1544,41 +1544,13 @@ body.about-page {
     font-weight: 800;
     letter-spacing: 0.5px;
 }
+/* OTIMO LOGO PREVIEW */
 
-
-/*PROJECT IMAGE PATHS*/
-
-#portfolio .portfolio-visual-one {
-    background-image: url("images/timon netwatch.png");
-}
-
-#portfolio .portfolio-visual-two {
-    background-image: url("images/fashion website.png");
-}
-
-#portfolio .portfolio-visual-three {
-    background-image: url("images/otimo soul.png");
-}
-
-#portfolio .portfolio-visual-four {
-    background-image: url("images/otimo nexus.png");
-}
-
-#portfolio .portfolio-visual-five {
-    background-image: url("images/nertwoking .jpeg");
-}
-
-#portfolio .portfolio-visual-six {
-    background-image: url("images/otimo-logo-preview.png");
+#portfolio .portfolio-visual-seven {
     background-size: contain;
     background-position: center;
     background-color: #0c102c;
 }
-
-#portfolio .portfolio-visual-seven {
-    background-image: url("images/personal portfolio.png");
-}
-
 
 /*IMAGE-INSPIRED CARD COLOURS*/
 
