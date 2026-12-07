@@ -2,35 +2,128 @@
 <!DOCTYPE html>
 <html lang="en">
 
+
 <head>
 
-    <!--document setup -->
+    <!-- DOCUMENT SETUP -->
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>OTIMO NEXUS | Beyond the Digital Frontier</title>
+    <!-- PRIMARY SEO -->
 
-    <meta name="description" content="OTIMO NEXUS provides web development, graphic design, networking, cybersecurity, digital media and software solutions.">
-     <script>
-    if (window.location.hash === "#account") {
-        document.documentElement.classList.add("account-loading");
+    <title>OTIMO NEXUS | Timothy O. Owuato – Digital Solutions in Kenya</title>
+
+    <meta name="description" content="OTIMO NEXUS, founded by Timothy O. Owuato in Kisumu, Kenya, provides web development, graphic design, networking, cybersecurity, digital media and software solutions.">
+
+    <meta name="author" content="Timothy O. Owuato">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://otimo-nexus.vercel.app/">
+
+    <!-- OPEN GRAPH SEO -->
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OTIMO NEXUS">
+    <meta property="og:title" content="OTIMO NEXUS | Beyond the Digital Frontier">
+    <meta property="og:description" content="Founded by Timothy O. Owuato, OTIMO NEXUS delivers creative and professional digital solutions in Kenya.">
+    <meta property="og:url" content="https://otimo-nexus.vercel.app/">
+    <meta property="og:image" content="https://otimo-nexus.vercel.app/images/Otimo%20Nexus%20Neon%20Orbit%20Logo.png">
+    <meta property="og:locale" content="en_KE">
+
+    <!-- TWITTER SEO -->
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="OTIMO NEXUS | Digital Solutions in Kenya">
+    <meta name="twitter:description" content="Beyond the Digital Frontier. Founded by Timothy O. Owuato.">
+    <meta name="twitter:image" content="https://otimo-nexus.vercel.app/images/Otimo%20Nexus%20Neon%20Orbit%20Logo.png">
+
+    <!-- STRUCTURED DATA: GOOGLE SEARCH -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://otimo-nexus.vercel.app/#organization",
+          "name": "OTIMO NEXUS",
+          "url": "https://otimo-nexus.vercel.app/",
+          "logo": "https://otimo-nexus.vercel.app/images/Otimo%20Nexus%20Neon%20Orbit%20Logo.png",
+          "description": "OTIMO NEXUS provides web development, graphic design, networking, cybersecurity, digital media and software solutions.",
+          "founder": {
+            "@id": "https://otimo-nexus.vercel.app/#founder"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Kenya"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/timothy-ouma-615467403/",
+            "https://github.com/timothyou271-png"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://otimo-nexus.vercel.app/#founder",
+          "name": "Timothy O. Owuato",
+          "jobTitle": "Founder",
+          "worksFor": {
+            "@id": "https://otimo-nexus.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://otimo-nexus.vercel.app/#website",
+          "name": "OTIMO NEXUS",
+          "url": "https://otimo-nexus.vercel.app/",
+          "publisher": {
+            "@id": "https://otimo-nexus.vercel.app/#organization"
+          }
+        }
+      ]
     }
-     </script>
-     <link
-    rel="preload"
-    as="image"
-    href="images/Beyond%20the%20Digital%20Frontier.png"
-    fetchpriority="high"
->
+    </script>
+
+    <!-- ACCOUNT LOADING -->
+
+    <script>
+        if (window.location.hash === "#account") {
+            document.documentElement.classList.add("account-loading");
+        }
+    </script>
+
+    <!-- PRELOAD HERO IMAGE -->
+
+    <link
+        rel="preload"
+        as="image"
+        href="images/Beyond%20the%20Digital%20Frontier.png"
+        fetchpriority="high"
+    >
+
+    <!-- STYLESHEET -->
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- GOOGLE FONTS -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet"
-   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
 </head>
 
 <body>
@@ -99,11 +192,13 @@
                             Beyond the <span>Digital</span> Frontier.
                         </h1>
 
-                        <p class="hero-description">
-                            We transform ideas into powerful digital experiences
-                            through technology, creativity and innovative solutions.
-                            Welcome to OTIMO NEXUS.
-                        </p>
+                       
+                     <p class="hero-description">
+                    Founded by Timothy O. Owuato in Kisumu, Kenya,
+                    OTIMO NEXUS transforms ideas into powerful digital
+                    experiences through web development, graphic design,
+                   networking, cybersecurity and innovative technology.
+                  </p>
 
                         <div class="hero-buttons">
 
