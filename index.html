@@ -1598,294 +1598,910 @@
 
 </section>
 
-<!-- ACCOUNT PAGE -->
-
-
-<!-- CLIENT ACCOUNT PORTAL -->
+<!-- ============================================================
+     OTIMO NEXUS CLIENT ACCOUNT PORTAL
+============================================================ -->
 
 <section class="page-view" id="account">
 
-    <section class="client-portal">
+    <div class="account-layout">
 
-        <!-- PORTAL HEADER -->
+        <!-- SIDEBAR -->
+        <aside class="account-sidebar" id="side">
 
-        <div class="client-portal-header">
+            <!-- BRAND -->
+            <div class="account-brand">
 
-            <div>
-                <p class="section-label">OTIMO NEXUS CLIENT PORTAL</p>
-                <h1>Welcome, <span id="account-user-name">Client</span></h1>
-                <p>Manage your projects and service requests in one place.</p>
+                <img
+                    src="images/Otimo Nexus Neon Orbit Logo.png"
+                    alt="OTIMO NEXUS Logo"
+                    onerror="this.style.display='none'"
+                >
+
+                <div>
+                    <strong>OTIMO NEXUS</strong>
+                    <small>Client Portal</small>
+                </div>
+
             </div>
 
-            <button type="button" class="btn btn-secondary" id="logout-button">
+
+            <!-- CLIENT INFORMATION -->
+            <div class="account-user">
+
+                <div class="account-avatar">
+                    <i id="avatar">C</i>
+                </div>
+
+                <div>
+                    <strong id="account-user-name">Client</strong>
+                    <small id="account-email">Client Account</small>
+                </div>
+
+            </div>
+
+
+            <!-- PORTAL NAVIGATION -->
+            <nav class="account-navigation"
+                 aria-label="Client portal navigation">
+
+                <button type="button"
+                        class="account-tab active"
+                        data-account-tab="overview">
+
+                    <i class="fa-solid fa-house"></i>
+                    <span>Overview</span>
+
+                </button>
+
+
+                <button type="button"
+                        class="account-tab"
+                        data-account-tab="projects">
+
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>My Projects</span>
+
+                </button>
+
+
+                <button type="button"
+                        class="account-tab"
+                        data-account-tab="requests">
+
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>My Requests</span>
+
+                    <em id="n-req">0</em>
+
+                </button>
+
+
+                <button type="button"
+                        class="account-tab"
+                        data-account-tab="bookings">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Bookings</span>
+
+                </button>
+
+
+                <button type="button"
+                        class="account-tab"
+                        data-account-tab="payments">
+
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Payments</span>
+
+                </button>
+
+
+                <button type="button"
+                        class="account-tab"
+                        data-account-tab="messages">
+
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Messages</span>
+
+                    <em id="n-msg">0</em>
+
+                </button>
+
+
+                <button type="button"
+                        class="account-tab"
+                        data-account-tab="profile">
+
+                    <i class="fa-solid fa-user"></i>
+                    <span>My Profile</span>
+
+                </button>
+
+            </nav>
+
+
+            <!-- SIGN OUT -->
+            <button type="button"
+                    class="account-logout"
+                    id="logout-button">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
                 Sign Out
+
             </button>
 
-        </div>
+        </aside>
 
 
-        <!-- PORTAL NAVIGATION -->
-
-        <div class="account-tabs">
-
-            <button class="account-tab active" data-account-tab="overview">
-                <i class="fa-solid fa-chart-pie"></i>
-                Overview
-            </button>
-
-            <button class="account-tab" data-account-tab="projects">
-                <i class="fa-solid fa-folder-open"></i>
-                My Projects
-            </button>
-
-            <button class="account-tab" data-account-tab="requests">
-                <i class="fa-solid fa-clipboard-list"></i>
-                My Requests
-            </button>
-
-            <button class="account-tab" data-account-tab="profile">
-                <i class="fa-solid fa-user"></i>
-                My Profile
-            </button>
-
-        </div>
+        <!-- MAIN PORTAL CONTENT -->
+        <main class="account-main">
 
 
-        <div class="client-portal-content">
+            <!-- TOP HEADER -->
+            <header class="account-topbar">
 
-            <!-- OVERVIEW -->
+                <button type="button"
+                        class="account-menu-toggle"
+                        id="burger"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false">
 
-            <div class="account-panel active" id="account-overview">
+                    <i class="fa-solid fa-bars"></i>
 
-                <div class="account-panel-heading">
-                    <div>
-                        <h2>Account Overview</h2>
-                        <p>Here's what's happening with your projects.</p>
-                    </div>
+                </button>
 
-                    <button class="btn btn-primary" type="button"
-                        data-account-open="requests">
-                        <i class="fa-solid fa-plus"></i>
-                        New Request
+
+                <div class="account-page-heading">
+
+                    <h1 id="title">Overview</h1>
+
+                    <p id="sub">
+                        Your account at a glance.
+                    </p>
+
+                </div>
+
+
+                <div class="account-topbar-right">
+
+                    <button type="button"
+                            class="account-theme-toggle"
+                            id="theme"
+                            aria-label="Switch theme">
+
+                        <i class="fa-solid fa-circle-half-stroke"></i>
+
                     </button>
-                </div>
 
 
-                <div class="account-stat-grid">
+                    <div class="account-top-user">
 
-                    <div class="account-stat-card">
-                        <span class="account-stat-icon">
-                            <i class="fa-solid fa-folder"></i>
-                        </span>
-                        <p>Total Projects</p>
-                        <h3 id="total-projects">0</h3>
-                    </div>
+                        <span id="meName">Client</span>
 
-                    <div class="account-stat-card">
-                        <span class="account-stat-icon">
-                            <i class="fa-solid fa-spinner"></i>
-                        </span>
-                        <p>In Progress</p>
-                        <h3 id="active-projects">0</h3>
-                    </div>
-
-                    <div class="account-stat-card">
-                        <span class="account-stat-icon">
-                            <i class="fa-solid fa-circle-check"></i>
-                        </span>
-                        <p>Completed</p>
-                        <h3 id="completed-projects">0</h3>
-                    </div>
-
-                    <div class="account-stat-card">
-                        <span class="account-stat-icon">
-                            <i class="fa-solid fa-clock"></i>
-                        </span>
-                        <p>Pending Requests</p>
-                        <h3 id="pending-requests">0</h3>
                     </div>
 
                 </div>
 
+            </header>
 
-                <div class="account-content-card">
+
+            <!-- ACCOUNT CONTENT -->
+            <div class="account-content">
+
+
+                <!--OVERVIEW-->
+
+                <div class="account-panel active"
+                     id="account-overview">
+
+
+                    <!-- WELCOME HERO -->
+                    <div class="account-hero">
+
+                        <div>
+
+                            <p class="section-label">
+                                YOUR DIGITAL WORKSPACE
+                            </p>
+
+                            <h2 id="welcome">
+                                Welcome to OTIMO NEXUS
+                            </h2>
+
+                            <p id="heroText">
+                                Manage your projects and services
+                                from your personal client dashboard.
+                            </p>
+
+                        </div>
+
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                data-account-open="requests">
+
+                            <i class="fa-solid fa-plus"></i>
+                            Request a Service
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- ACCOUNT STATISTICS -->
+                    <div class="account-stat-grid" id="kpis">
+
+                        <div class="account-stat-card">
+
+                            <span class="account-stat-icon">
+                                <i class="fa-solid fa-folder"></i>
+                            </span>
+
+                            <p>Total Projects</p>
+
+                            <h3 id="total-projects">0</h3>
+
+                        </div>
+
+
+                        <div class="account-stat-card">
+
+                            <span class="account-stat-icon">
+                                <i class="fa-solid fa-spinner"></i>
+                            </span>
+
+                            <p>In Progress</p>
+
+                            <h3 id="active-projects">0</h3>
+
+                        </div>
+
+
+                        <div class="account-stat-card">
+
+                            <span class="account-stat-icon">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </span>
+
+                            <p>Completed</p>
+
+                            <h3 id="completed-projects">0</h3>
+
+                        </div>
+
+
+                        <div class="account-stat-card">
+
+                            <span class="account-stat-icon">
+                                <i class="fa-solid fa-clock"></i>
+                            </span>
+
+                            <p>Pending Requests</p>
+
+                            <h3 id="pending-requests">0</h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- OVERVIEW CONTENT -->
+                    <div class="account-overview-grid">
+
+
+                        <!-- ACTIVE PROJECTS -->
+                        <div class="account-content-card">
+
+                            <div class="account-panel-heading">
+
+                                <div>
+                                    <h3>Active Projects</h3>
+
+                                    <p>
+                                        Follow the progress of your projects.
+                                    </p>
+                                </div>
+
+                                <button type="button"
+                                        class="account-text-button"
+                                        data-account-open="projects">
+
+                                    View All
+
+                                </button>
+
+                            </div>
+
+
+                            <div id="ov-projects"
+                                 class="account-list">
+
+                                <p class="account-empty">
+                                    Your active projects will appear here.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- RECENT ACTIVITY -->
+                        <div class="account-content-card">
+
+                            <div class="account-panel-heading">
+
+                                <div>
+                                    <h3>Recent Activity</h3>
+
+                                    <p>
+                                        Your latest project and request updates.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div id="account-activity"
+                                 class="account-list">
+
+                                <p class="account-empty">
+                                    Loading your activity...
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NEXT APPOINTMENT PLACEHOLDER -->
+                    <div class="account-content-card">
+
+                        <div class="account-panel-heading">
+
+                            <div>
+                                <h3>Appointments</h3>
+
+                                <p>
+                                    Keep track of your consultations.
+                                </p>
+                            </div>
+
+                            <button type="button"
+                                    class="account-text-button"
+                                    data-account-open="bookings">
+
+                                View Bookings
+
+                            </button>
+
+                        </div>
+
+
+                        <div id="ov-next"
+                             class="account-list">
+
+                            <p class="account-empty">
+                                Your appointment information will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     MY PROJECTS
+                =================================================== -->
+
+                <div class="account-panel"
+                     id="account-projects">
 
                     <div class="account-panel-heading">
+
                         <div>
-                            <h3>Recent Activity</h3>
-                            <p>Your latest project and request updates.</p>
+                            <h2>My Projects</h2>
+
+                            <p>
+                                Track the progress and status of your projects.
+                            </p>
                         </div>
+
                     </div>
 
-                    <div id="account-activity" class="account-list">
-                        <p class="account-empty">Loading your activity...</p>
+
+                    <div id="client-project-list"
+                         class="account-list">
+
+                        <p class="account-empty">
+                            Loading your projects...
+                        </p>
+
                     </div>
 
                 </div>
+
+
+                <!-- ==================================================
+                     MY REQUESTS
+                =================================================== -->
+
+                <div class="account-panel"
+                     id="account-requests">
+
+                    <div class="account-panel-heading">
+
+                        <div>
+                            <h2>My Service Requests</h2>
+
+                            <p>
+                                Submit a new service request or
+                                track an existing one.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-request-grid">
+
+
+                        <!-- NEW REQUEST FORM -->
+                        <div class="account-content-card">
+
+                            <h3>Submit a Service Request</h3>
+
+                            <p>
+                                Tell us what you need and our team
+                                will review your request.
+                            </p>
+
+
+                            <form id="client-request-form"
+                                  class="account-form">
+
+
+                                <div class="form-group">
+
+                                    <label for="request-service">
+                                        Service Required
+                                    </label>
+
+                                    <select id="request-service" required>
+
+                                        <option value="">
+                                            Select a service
+                                        </option>
+
+                                        <option value="Website Development">
+                                            Website Development
+                                        </option>
+
+                                        <option value="Graphic Design & Branding">
+                                            Graphic Design & Branding
+                                        </option>
+
+                                        <option value="Networking Solutions">
+                                            Networking Solutions
+                                        </option>
+
+                                        <option value="Technical Support">
+                                            Technical Support
+                                        </option>
+
+                                        <option value="Digital Media">
+                                            Digital Media
+                                        </option>
+
+                                        <option value="Software Solutions">
+                                            Software Solutions
+                                        </option>
+
+                                        <option value="Other">
+                                            Other
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="request-title">
+                                        Request Title
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="request-title"
+                                        placeholder="Briefly describe your project"
+                                        maxlength="120"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="request-description">
+                                        Project Description
+                                    </label>
+
+                                    <textarea
+                                        id="request-description"
+                                        placeholder="Tell us about your requirements, goals and expectations..."
+                                        rows="5"
+                                        maxlength="3000"
+                                        required
+                                    ></textarea>
+
+                                </div>
+
+
+                                <p id="request-message"
+                                   class="account-message"></p>
+
+
+                                <button type="submit"
+                                        class="btn btn-primary"
+                                        id="request-submit">
+
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    Submit Request
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- REQUEST HISTORY -->
+                        <div class="account-content-card">
+
+                            <h3>Request History</h3>
+
+                            <p>
+                                Review the service requests you have submitted.
+                            </p>
+
+
+                            <div id="client-request-list"
+                                 class="account-list">
+
+                                <p class="account-empty">
+                                    Loading your requests...
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     BOOKINGS
+                =================================================== -->
+
+                <div class="account-panel"
+                     id="account-bookings">
+
+                    <div class="account-panel-heading">
+
+                        <div>
+                            <h2>My Bookings</h2>
+
+                            <p>
+                                View and manage your consultations
+                                with OTIMO NEXUS.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-content-card">
+
+                        <h3>Booking History</h3>
+
+                        <div id="client-booking-list"
+                             class="account-list">
+
+                            <p class="account-empty">
+                                Your booking records will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     PAYMENTS
+                =================================================== -->
+
+                <div class="account-panel"
+                     id="account-payments">
+
+                    <div class="account-panel-heading">
+
+                        <div>
+                            <h2>Payments</h2>
+
+                            <p>
+                                View your project payment records.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-content-card">
+
+                        <h3>Payment History</h3>
+
+                        <div id="client-payment-list"
+                             class="account-list">
+
+                            <p class="account-empty">
+                                Your payment records will appear here.
+                            </p>
+
+                        </div>
+
+
+                        <p class="account-note">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            Payment details will be displayed
+                            once they are available in your account.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     MESSAGES
+                =================================================== -->
+
+                <div class="account-panel"
+                     id="account-messages">
+
+                    <div class="account-panel-heading">
+
+                        <div>
+                            <h2>Messages</h2>
+
+                            <p>
+                                Communication between you and OTIMO NEXUS.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-content-card">
+
+                        <div id="client-message-list"
+                             class="account-list">
+
+                            <p class="account-empty">
+                                Your messages will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     MY PROFILE
+                =================================================== -->
+
+                <div class="account-panel"
+                     id="account-profile">
+
+                    <div class="account-panel-heading">
+
+                        <div>
+                            <h2>My Profile</h2>
+
+                            <p>
+                                Manage your personal account information
+                                and preferences.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-profile-grid">
+
+
+                        <!-- PERSONAL INFORMATION -->
+                        <div class="account-content-card">
+
+                            <h3>Personal Information</h3>
+
+                            <form id="client-profile-form"
+                                  class="account-form">
+
+
+                                <div class="form-group">
+
+                                    <label for="profile-name">
+                                        Full Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="profile-name"
+                                        placeholder="Your full name"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="profile-email">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="profile-email"
+                                        readonly
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="profile-phone">
+                                        Phone Number / WhatsApp
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="profile-phone"
+                                        placeholder="Your phone number"
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="profile-company">
+                                        Company / Organization
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="profile-company"
+                                        placeholder="Optional"
+                                    >
+
+                                </div>
+
+
+                                <p id="profile-message"
+                                   class="account-message"></p>
+
+
+                                <button type="submit"
+                                        class="btn btn-primary"
+                                        id="profile-save">
+
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    Save Changes
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- PREFERENCES AND SECURITY -->
+                        <div class="account-content-card">
+
+                            <h3>Preferences &amp; Security</h3>
+
+
+                            <label class="account-switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="p-email-n"
+                                    checked
+                                >
+
+                                <span class="switch-slider"></span>
+
+                                <span>
+                                    Email me about project updates
+                                </span>
+
+                            </label>
+
+
+                            <label class="account-switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="p-light"
+                                >
+
+                                <span class="switch-slider"></span>
+
+                                <span>
+                                    Light theme
+                                </span>
+
+                            </label>
+
+
+                            <div class="account-security-note">
+
+                                <i class="fa-solid fa-shield-halved"></i>
+
+                                <p>
+                                    Your account authentication and
+                                    sign-in security are managed securely
+                                    through Supabase Auth.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
 
             </div>
 
+        </main>
 
-            <!-- MY PROJECTS -->
-
-            <div class="account-panel" id="account-projects">
-
-                <div class="account-panel-heading">
-                    <div>
-                        <h2>My Projects</h2>
-                        <p>Track the progress of your projects.</p>
-                    </div>
-                </div>
-
-                <div id="client-project-list" class="account-list">
-                    <p class="account-empty">Loading your projects...</p>
-                </div>
-
-            </div>
+    </div>
 
 
-            <!-- MY REQUESTS -->
-
-            <div class="account-panel" id="account-requests">
-
-                <div class="account-panel-heading">
-                    <div>
-                        <h2>My Requests</h2>
-                        <p>Submit a new service request or track an existing one.</p>
-                    </div>
-                </div>
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div class="account-sidebar-overlay"
+         id="account-sidebar-overlay"></div>
 
 
-                <div class="account-content-card">
-
-                    <h3>Submit a Service Request</h3>
-
-                    <form id="client-request-form" class="account-form">
-
-                        <div class="form-group">
-                            <label for="request-service">Service Required</label>
-
-                            <select id="request-service" required>
-                                <option value="">Select a service</option>
-                                <option value="Website Development">Website Development</option>
-                                <option value="Graphic Design & Branding">Graphic Design & Branding</option>
-                                <option value="Networking Solutions">Networking Solutions</option>
-                                <option value="Technical Support">Technical Support</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </div>
-
-
-                        <div class="form-group">
-                            <label for="request-title">Request Title</label>
-
-                            <input type="text" id="request-title"
-                                placeholder="Briefly describe your project"
-                                maxlength="120" required>
-                        </div>
-
-
-                        <div class="form-group">
-                            <label for="request-description">Project Description</label>
-
-                            <textarea id="request-description"
-                                placeholder="Tell us what you need..."
-                                rows="5" maxlength="3000" required></textarea>
-                        </div>
-
-
-                        <p id="request-message" class="account-message"></p>
-
-                        <button type="submit" class="btn btn-primary"
-                            id="request-submit">
-                            Submit Request
-                        </button>
-
-                    </form>
-
-                </div>
-
-
-                <div class="account-content-card">
-
-                    <h3>Request History</h3>
-
-                    <div id="client-request-list" class="account-list">
-                        <p class="account-empty">Loading your requests...</p>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- MY PROFILE -->
-
-            <div class="account-panel" id="account-profile">
-
-                <div class="account-panel-heading">
-                    <div>
-                        <h2>My Profile</h2>
-                        <p>Manage your personal account information.</p>
-                    </div>
-                </div>
-
-
-                <div class="account-content-card">
-
-                    <form id="client-profile-form" class="account-form">
-
-                        <div class="form-group">
-                            <label for="profile-name">Full Name</label>
-
-                            <input type="text" id="profile-name"
-                                placeholder="Your full name" required>
-                        </div>
-
-
-                        <div class="form-group">
-                            <label for="profile-email">Email Address</label>
-
-                            <input type="email" id="profile-email" readonly>
-                        </div>
-
-
-                        <div class="form-group">
-                            <label for="profile-phone">Phone Number</label>
-
-                            <input type="tel" id="profile-phone"
-                                placeholder="Your phone number">
-                        </div>
-
-
-                        <div class="form-group">
-                            <label for="profile-company">Company / Organization</label>
-
-                            <input type="text" id="profile-company"
-                                placeholder="Optional">
-                        </div>
-
-
-                        <p id="profile-message" class="account-message"></p>
-
-                        <button type="submit" class="btn btn-primary"
-                            id="profile-save">
-                            Save Changes
-                        </button>
-
-                    </form>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
+    <!-- TOAST NOTIFICATIONS -->
+    <div class="account-toast"
+         id="toast"
+         role="status"
+         aria-live="polite"></div>
 
 </section>
 
-              
+          
 <!-- SHARED FOOTER -->
 
 <footer class="footer">
@@ -1942,10 +2558,11 @@
                 <i class="fa-brands fa-github"></i>
             </a>
 
-            <a href="mailto:otimonexustech@gmail.com"
-               aria-label="Email">
-                <i class="fa-solid fa-envelope"></i>
-            </a>
+           <a href="mailto:otimonexustech@gmail.com?subject=OTIMO%20NEXUS%20Inquiry"
+       aria-label="Email"
+       target="_blank">
+       <i class="fa-solid fa-envelope"></i>
+       </a>
 
         </div>
 

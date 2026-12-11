@@ -1,0 +1,826 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | OTIMO NEXUS</title>
+    <meta name="description" content="OTIMO NEXUS administration dashboard.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar" id="admin-sidebar">
+
+            <div class="sidebar-brand">
+                <img src="images/otimo-nexus-logo.png" alt="OTIMO NEXUS logo" onerror="this.style.display='none'">
+                <div class="brand-text">
+                    <h2>OTIMO NEXUS</h2>
+                    <span>Control Center</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-navigation" aria-label="Main">
+
+                <div class="nav-group">
+                    <span class="nav-heading">Main menu</span>
+
+                    <button class="nav-link" data-section="overview">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Overview</span>
+                    </button>
+
+                    <button class="nav-link" data-section="clients">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Clients</span>
+                    </button>
+
+                    <button class="nav-link" data-section="projects">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span>Projects</span>
+                    </button>
+
+                    <button class="nav-link" data-section="requests">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <span>Service Requests</span>
+                        <span class="nav-count" id="request-count">0</span>
+                    </button>
+
+                    <button class="nav-link" data-section="bookings">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Bookings</span>
+                    </button>
+
+                    <button class="nav-link" data-section="messages">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Messages</span>
+                        <span class="nav-count" id="message-count">0</span>
+                    </button>
+
+                    <button class="nav-link" data-section="notifications">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Notifications</span>
+                    </button>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-heading">Business</span>
+
+                    <button class="nav-link" data-section="services">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Services</span>
+                    </button>
+
+                    <button class="nav-link" data-section="portfolio">
+                        <i class="fa-solid fa-images"></i>
+                        <span>Portfolio</span>
+                    </button>
+
+                    <button class="nav-link" data-section="analytics">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Reports &amp; Analytics</span>
+                    </button>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-heading">System</span>
+
+                    <button class="nav-link" data-section="settings">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </button>
+                </div>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <div class="sys">
+                    <span class="pulse"></span>
+                    All systems online
+                    <small class="mono" id="clock"></small>
+                </div>
+
+                <button class="logout-button" id="logout-button">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign out</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+
+                <div class="header-left">
+
+                    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="false">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div class="page-heading">
+                        <h1 id="page-title">Mission Overview</h1>
+                        <p id="page-subtitle">Welcome to your administration centre.</p>
+                    </div>
+
+                </div>
+
+                <div class="header-right">
+
+                    <button class="kbar" id="kbar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search or jump to</span>
+                        <kbd>Ctrl K</kbd>
+                    </button>
+
+                    <button class="icon-btn" id="theme-button" aria-label="Switch theme">
+                        <i class="fa-solid fa-circle-half-stroke"></i>
+                    </button>
+
+                    <button class="icon-btn" id="notification-button" aria-label="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notification-indicator" id="bell-dot" hidden></span>
+                    </button>
+
+                    <div class="header-user">
+                        <div class="header-avatar">OT</div>
+                        <div>
+                            <h4>Administrator</h4>
+                            <span>Admin</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <div class="admin-content">
+
+
+                <!-- OVERVIEW SECTION -->
+                <section class="dashboard-section" id="overview">
+
+                    <div class="section-intro">
+                        <div>
+                            <h2>Business overview</h2>
+                            <p>Here is what is happening across OTIMO NEXUS.</p>
+                        </div>
+
+                        <button class="primary-button" data-act="new-project">
+                            <i class="fa-solid fa-plus"></i>
+                            New Project
+                        </button>
+                    </div>
+
+                    <div class="stats-grid" id="stats"></div>
+                    <div class="stats-grid three" id="fin-stats"></div>
+
+                    <div class="overview-grid">
+
+                        <div class="dashboard-card">
+
+                            <div class="card-header">
+                                <div>
+                                    <h3>Project analytics</h3>
+                                    <p>Projects started and delivered.</p>
+                                </div>
+
+                                <select id="analytics-period" aria-label="Analytics period">
+                                    <option value="7">Last 7 days</option>
+                                    <option value="30" selected>Last 30 days</option>
+                                    <option value="90">Last 90 days</option>
+                                </select>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="projects-chart"></canvas>
+                            </div>
+
+                        </div>
+
+                        <div class="dashboard-card">
+
+                            <div class="card-header">
+                                <div>
+                                    <h3>Project status</h3>
+                                    <p>Current distribution.</p>
+                                </div>
+                            </div>
+
+                            <div class="chart-container small">
+                                <canvas id="status-chart"></canvas>
+                            </div>
+
+                            <div class="status-legend" id="status-legend"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="overview-grid">
+
+                        <div class="dashboard-card">
+
+                            <div class="card-header">
+                                <div>
+                                    <h3>Needs your decision</h3>
+                                    <p>Requests waiting for review.</p>
+                                </div>
+
+                                <button class="text-button" data-go="requests">
+                                    Open requests
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+
+                            <div id="decision-list"></div>
+
+                        </div>
+
+                        <div class="dashboard-card">
+
+                            <div class="card-header">
+                                <div>
+                                    <h3>Live activity</h3>
+                                    <p>Latest updates.</p>
+                                </div>
+                            </div>
+
+                            <ul class="activity-list mono" id="activity-list"></ul>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CLIENTS SECTION -->
+                <section class="dashboard-section" id="clients">
+
+                    <div class="section-intro">
+                        <div>
+                            <h2>Client management</h2>
+                            <p>Manage registered OTIMO NEXUS clients.</p>
+                        </div>
+
+                        <button class="secondary-button" data-export="clients">
+                            <i class="fa-solid fa-download"></i>
+                            Export CSV
+                        </button>
+                    </div>
+
+                    <div class="dashboard-card">
+
+                        <div class="table-toolbar">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="search" id="client-search" placeholder="Search clients...">
+                            </div>
+                        </div>
+
+                        <div class="table-responsive" id="t-clients"></div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROJECTS SECTION -->
+                <section class="dashboard-section" id="projects">
+
+                    <div class="section-intro">
+                        <div>
+                            <h2>Project management</h2>
+                            <p>Create, monitor and manage client projects.</p>
+                        </div>
+
+                        <div class="btn-row">
+
+                            <button class="secondary-button" data-export="projects">
+                                <i class="fa-solid fa-download"></i>
+                                Export CSV
+                            </button>
+
+                            <button class="primary-button" data-act="new-project">
+                                <i class="fa-solid fa-plus"></i>
+                                Add Project
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+
+                        <div class="table-toolbar">
+
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="search" id="project-search" placeholder="Search projects...">
+                            </div>
+
+                            <select id="project-status-filter" aria-label="Filter status">
+                                <option value="all">All statuses</option>
+                                <option value="overdue">Overdue</option>
+                                <option value="pending">Pending</option>
+                                <option value="in_progress">In Progress</option>
+                                <option value="on_hold">On Hold</option>
+                                <option value="completed">Completed</option>
+                            </select>
+
+                        </div>
+
+                        <div class="table-responsive" id="t-projects"></div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SERVICE REQUESTS SECTION -->
+                <section class="dashboard-section" id="requests">
+
+                    <div class="section-intro">
+                        <div>
+                            <h2>Service requests</h2>
+                            <p>Review incoming requests. Approving then converting creates a project.</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+
+                        <div class="table-toolbar">
+
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="search" id="request-search" placeholder="Search requests...">
+                            </div>
+
+                            <select id="request-status-filter" aria-label="Filter status">
+                                <option value="all">All requests</option>
+                                <option value="pending">Pending</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                                <option value="converted">Converted</option>
+                            </select>
+
+                        </div>
+
+                        <div class="table-responsive" id="t-requests"></div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- BOOKINGS SECTION -->
+                <section class="dashboard-section" id="bookings">
+
+                    <div class="section-intro">
+                        <div>
+                            <h2>Booking management</h2>
+                            <p>Manage consultations and appointments.</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+
+                        <div class="table-toolbar">
+
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="search" id="booking-search" placeholder="Search bookings...">
+                            </div>
+
+                            <select id="booking-status-filter" aria-label="Filter status">
+                                <option value="all">All bookings</option>
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+
+                        </div>
+
+                        <div class="table-responsive" id="t-bookings"></div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- MESSAGES SECTION -->
+                <section class="dashboard-section" id="messages">
+
+                    <div class="section-intro">
+                        <div>
+                            <h2>Messages &amp; inquiries</h2>
+                            <p>Read and reply to incoming inquiries.</p>
+                        </div>
+                    </div>
+
+                    <div class="inbox">
+                        <div class="dashboard-card inbox-list" id="message-list"></div>
+                        <div class="dashboard-card inbox-reader" id="message-reader"></div>
+                    </div>
+
+                </section>
+
+
+                <!-- NOTIFICATIONS SECTION -->
+                <section class="dashboard-section" id="notifications">
+
+                    <div class="section-intro">
+                        <div>
+                            <h2>Notifications</h2>
+                            <p>Stay updated on important activity.</p>
+                        </div>
+
+                        <button class="secondary-button" id="mark-all-read">
+                            Mark all as read
+                        </button>
+                    </div>
+
+                    <div class="dashboard-card" id="notification-list"></div>
+
+                </section>
+
+
+                <!-- SERVICES SECTION -->
+                <section class="dashboard-section" id="services">
+
+                    <div class="section-intro">
+                        <div>
+                            <h2>Service management</h2>
+                            <p>Turn services on or off for the public website.</p>
+                        </div>
+                    </div>
+
+                    <div class="services-grid" id="services-grid"></div>
+
+                </section>
+
+
+                <!-- PORTFOLIO SECTION -->
+                <section class="dashboard-section" id="portfolio">
+
+                    <div class="section-intro">
+                        <div>
+                            <h2>Portfolio management</h2>
+                            <p>Choose what appears on the public website.</p>
+                        </div>
+                    </div>
+
+                    <div class="services-grid" id="portfolio-grid"></div>
+
+                </section>
+
+
+                <!-- ANALYTICS SECTION -->
+                <section class="dashboard-section" id="analytics">
+
+                    <div class="section-intro">
+                        <div>
+                            <h2>Reports &amp; analytics</h2>
+                            <p>Revenue and performance across services.</p>
+                        </div>
+
+                        <button class="secondary-button" data-export="payments">
+                            <i class="fa-solid fa-download"></i>
+                            Export payments CSV
+                        </button>
+                    </div>
+
+                    <div class="stats-grid" id="kpi-row"></div>
+
+                    <div class="overview-grid">
+
+                        <div class="dashboard-card">
+
+                            <div class="card-header">
+                                <div>
+                                    <h3>Revenue by service</h3>
+                                    <p>Payments received in KSh.</p>
+                                </div>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="revenue-chart"></canvas>
+                            </div>
+
+                        </div>
+
+                        <div class="dashboard-card">
+
+                            <div class="card-header">
+                                <div>
+                                    <h3>Top clients</h3>
+                                    <p>By total project value.</p>
+                                </div>
+                            </div>
+
+                            <div id="top-clients"></div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SETTINGS SECTION -->
+                <section class="dashboard-section" id="settings">
+
+                    <div class="section-intro">
+                        <div>
+                            <h2>System settings</h2>
+                            <p>Manage your account and preferences.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+
+                        <div class="dashboard-card">
+
+                            <h3>Preferences</h3>
+
+                            <label class="switch">
+                                <input type="checkbox" id="set-theme">
+                                <span></span>
+                                Light theme
+                            </label>
+
+                            <label class="switch">
+                                <input type="checkbox" id="set-email" checked>
+                                <span></span>
+                                Email me on new requests
+                            </label>
+
+                            <label class="switch">
+                                <input type="checkbox" id="set-whatsapp" checked>
+                                <span></span>
+                                Show WhatsApp shortcuts
+                            </label>
+
+                        </div>
+
+                        <div class="dashboard-card">
+
+                            <h3>Administrator profile</h3>
+
+                            <div class="form-group">
+                                <label for="set-name">Display name</label>
+                                <input id="set-name" value="Administrator">
+                            </div>
+
+                            <button class="primary-button" id="save-settings">
+                                Save settings
+                            </button>
+
+                        </div>
+
+                        <div class="dashboard-card">
+
+                            <h3>Security</h3>
+
+                            <p class="muted">
+                                Admin access will use Supabase Auth with Row Level Security, so only admin accounts can read business data.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+
+            <footer class="admin-footer">
+                <p>&copy; <span id="footer-year"></span> OTIMO NEXUS. All rights reserved.</p>
+                <span>Beyond the Digital Frontier.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- PROJECT MODAL -->
+    <div class="modal-overlay" id="project-modal" hidden>
+
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+
+            <div class="modal-header">
+                <h2 id="project-modal-title">Create new project</h2>
+
+                <button class="modal-close" data-close-modal aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="project-form">
+
+                <div class="form-group">
+                    <label for="project-name">Project name</label>
+                    <input id="project-name" required>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="project-client">Client</label>
+                        <select id="project-client" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project-service">Service</label>
+                        <select id="project-service" required></select>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="project-description">Description</label>
+                    <textarea id="project-description" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="project-status">Status</label>
+                        <select id="project-status">
+                            <option value="pending">Pending</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="on_hold">On Hold</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project-value">Value (KSh)</label>
+                        <input type="number" id="project-value" min="0" value="0">
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="project-progress">
+                            Progress: <b id="progress-out">0</b>%
+                        </label>
+                        <input type="range" id="project-progress" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project-deadline">Deadline</label>
+                        <input type="date" id="project-deadline">
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button" data-close-modal>
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-button">
+                        Save project
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- PAYMENT MODAL -->
+    <div class="modal-overlay" id="pay-modal" hidden>
+
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+
+            <div class="modal-header">
+                <h2 id="pay-title">Record payment</h2>
+
+                <button class="modal-close" data-close-modal aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="pay-form">
+
+                <div class="form-group">
+                    <label for="pay-project">Project</label>
+                    <select id="pay-project" required></select>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="pay-amount">Amount (KSh)</label>
+                        <input type="number" id="pay-amount" min="1" step="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pay-date">Date received</label>
+                        <input type="date" id="pay-date" required>
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="pay-method">Method</label>
+                        <select id="pay-method">
+                            <option>M-Pesa</option>
+                            <option>Bank</option>
+                            <option>Cash</option>
+                            <option>Card</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pay-ref">Reference</label>
+                        <input id="pay-ref" placeholder="Transaction code">
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+
+                    <button type="button" class="secondary-button" data-close-modal>
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-button">
+                        Save payment
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- DRAWER -->
+    <aside class="drawer" id="drawer" aria-hidden="true">
+
+        <button class="modal-close" id="drawer-close" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div id="drawer-body"></div>
+
+    </aside>
+
+
+    <div class="scrim" id="scrim"></div>
+
+
+    <!-- COMMAND PALETTE -->
+    <div class="cmd" id="cmd" hidden>
+
+        <div class="cmdbox" role="dialog" aria-label="Command palette">
+
+            <input id="cmdIn" placeholder="Type a page, client or project..." autocomplete="off">
+
+            <ul id="cmdList"></ul>
+
+        </div>
+
+    </div>
+
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- Supabase JavaScript SDK -->
+     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+     <!-- OTIMO NEXUS Admin Dashboard -->
+     <script src="admin.js"></script>
+
+</body>
+
+</html>

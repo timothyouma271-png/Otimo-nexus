@@ -161,13 +161,108 @@ function setLoading(loading, text = "") {
 }
 
 
-// 9. REDIRECT AFTER AUTHENTICATION
 
-function redirectToAccount() {
+// ============================================================
+// 9. ROLE-BASED REDIRECTION
+// ============================================================
 
-    window.location.replace("index.html#account");
+let redirecting = false;
 
+async function redirectToAccount() {
+
+    if (redirecting) return;
+
+    redirecting = true;
+
+    try {
+
+        // 1. Get the authenticated session.
+        const {
+            data: sessionData,
+            error: sessionError
+        } = await supabaseClient.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const session = sessionData.session;
+
+        if (!session) {
+            throw new Error("No active login session found.");
+        }
+
+        // 2. Retrieve the user's profile and role.
+        const {
+            data: profile,
+            error: profileError
+        } = await supabaseClient
+            .from("profiles")
+            .select("id, full_name, role")
+            .eq("id", session.user.id)
+            .maybeSingle();
+
+        if (profileError) throw profileError;
+
+        // 3. Handle accounts without a profile.
+        if (!profile) {
+            throw new Error(
+                "Your account profile could not be found. Please contact the administrator."
+            );
+        }
+
+        // 4. Redirect administrators.
+        if (profile.role === "admin") {
+
+            window.location.replace("admin.html");
+
+            return;
+        }
+
+        // 5. Redirect clients.
+        if (profile.role === "client") {
+
+            window.location.replace("index.html#account");
+
+            return;
+        }
+
+        // 6. Reject unauthorized roles.
+        throw new Error(
+            "Your account does not have an authorized access role."
+        );
+
+    } catch (error) {
+
+        redirecting = false;
+
+        console.error("Account redirection error:", error);
+
+        showMessage(
+            error.message || "Unable to redirect your account.",
+            "error"
+        );
+
+        throw error;
+    }
 }
+
+
+// 7. Handle authentication events.
+supabaseClient.auth.onAuthStateChange((event, session) => {
+
+    if (
+        (event === "SIGNED_IN" || event === "INITIAL_SESSION") &&
+        session
+    ) {
+
+        // Run outside the authentication callback.
+        setTimeout(() => {
+
+            redirectToAccount().catch(() => {});
+
+        }, 0);
+    }
+
+});
 
 
 // 10. SWITCH BETWEEN SIGN IN AND SIGN UP
@@ -347,7 +442,9 @@ function validateForm() {
 }
 
 
+// ============================================================
 // 14. CREATE ACCOUNT / SIGN IN
+// ============================================================
 
 authForm.addEventListener("submit", async event => {
 
@@ -368,7 +465,9 @@ authForm.addEventListener("submit", async event => {
 
     try {
 
+        
         // CREATE NEW ACCOUNT
+    
 
         if (currentMode === "signup") {
 
@@ -386,8 +485,7 @@ authForm.addEventListener("submit", async event => {
                         },
 
                         emailRedirectTo:
-                            window.location.origin +
-                            "/login.html"
+                            window.location.origin + "/login.html"
 
                     }
 
@@ -397,13 +495,11 @@ authForm.addEventListener("submit", async event => {
 
             if (data.session) {
 
-                selectedStorage = localStorage;
-
                 showMessage(
-                    "Account created successfully. Welcome to OTIMO NEXUS!"
+                    "Account created successfully. Checking your account..."
                 );
 
-                redirectToAccount();
+                await redirectToAccount();
 
                 return;
 
@@ -417,10 +513,13 @@ authForm.addEventListener("submit", async event => {
 
         }
 
+        // ========================================
         // SIGN IN EXISTING ACCOUNT
+        // ========================================
 
         else {
 
+            // Choose storage BEFORE authentication.
             selectedStorage = rememberMe.checked
                 ? localStorage
                 : sessionStorage;
@@ -439,22 +538,24 @@ authForm.addEventListener("submit", async event => {
             if (!data.session) {
 
                 throw new Error(
-                    "Unable to establish a login session. Please try again."
+                    "Unable to establish a login session."
                 );
 
             }
 
             showMessage(
-                "Signed in successfully. Welcome back!"
+                "Signed in successfully. Checking your account..."
             );
 
-            redirectToAccount();
+            await redirectToAccount();
 
             return;
 
         }
 
     } catch (error) {
+
+        console.error("Authentication error:", error);
 
         showMessage(
             error.message || "Something went wrong. Please try again.",
@@ -468,7 +569,6 @@ authForm.addEventListener("submit", async event => {
     }
 
 });
-
 
 // 15. FORGOT PASSWORD
 

@@ -407,50 +407,251 @@ function showAccountMessage(elementId, message, type = "") {
 }
 
 
+
 // ========================================
 // 12. ACCOUNT TAB NAVIGATION
 // ========================================
 
-document.querySelectorAll("[data-account-tab]").forEach(button => {
+const accountRoot = document.getElementById("account");
+
+const accountTabs = document.querySelectorAll(
+    "#account [data-account-tab]"
+);
+
+const accountPanels = document.querySelectorAll(
+    "#account .account-panel"
+);
+
+const accountSidebar = document.getElementById("side");
+
+const accountBurger = document.getElementById("burger");
+
+const accountOverlay = document.getElementById(
+    "account-sidebar-overlay"
+);
+
+
+// ACCOUNT PAGE TITLES
+
+const accountPageDetails = {
+
+    overview: {
+        title: "Overview",
+        subtitle: "Your account activity and project summary."
+    },
+
+    projects: {
+        title: "My Projects",
+        subtitle: "Track your projects and their progress."
+    },
+
+    requests: {
+        title: "Service Requests",
+        subtitle: "Manage your submitted service requests."
+    },
+
+    bookings: {
+        title: "My Bookings",
+        subtitle: "View and manage your service bookings."
+    },
+
+    payments: {
+        title: "Payments",
+        subtitle: "View your payment information."
+    },
+
+    messages: {
+        title: "Messages",
+        subtitle: "Stay connected with OTIMO NEXUS."
+    },
+
+    profile: {
+        title: "My Profile",
+        subtitle: "Manage your personal account information."
+    }
+
+};
+
+
+// CLOSE MOBILE SIDEBAR
+
+function closeAccountSidebar() {
+
+    if (accountSidebar) {
+        accountSidebar.classList.remove("open");
+    }
+
+    if (accountOverlay) {
+        accountOverlay.classList.remove("active");
+    }
+
+    if (accountBurger) {
+        accountBurger.setAttribute("aria-expanded", "false");
+    }
+
+}
+
+
+// OPEN MOBILE SIDEBAR
+
+function openAccountSidebar() {
+
+    if (accountSidebar) {
+        accountSidebar.classList.add("open");
+    }
+
+    if (accountOverlay) {
+        accountOverlay.classList.add("active");
+    }
+
+    if (accountBurger) {
+        accountBurger.setAttribute("aria-expanded", "true");
+    }
+
+}
+
+
+// SWITCH ACCOUNT SECTION
+
+function showAccountSection(tab) {
+
+    const targetPanel = document.getElementById(
+        `account-${tab}`
+    );
+
+    // Make sure the requested panel exists
+
+    if (!targetPanel || !accountRoot?.contains(targetPanel)) {
+        return;
+    }
+
+    // Update active navigation button
+
+    accountTabs.forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.accountTab === tab
+        );
+
+    });
+
+
+    // Hide all account panels
+
+    accountPanels.forEach(panel => {
+
+        panel.classList.remove("active");
+
+    });
+
+
+    // Display selected panel
+
+    targetPanel.classList.add("active");
+
+
+    // Update page heading
+
+    const pageTitle = document.getElementById("title");
+
+    const pageSubtitle = document.getElementById("sub");
+
+    const details = accountPageDetails[tab];
+
+    if (details) {
+
+        if (pageTitle) {
+            pageTitle.textContent = details.title;
+        }
+
+        if (pageSubtitle) {
+            pageSubtitle.textContent = details.subtitle;
+        }
+
+    }
+
+
+    // Close sidebar after selecting a section
+
+    closeAccountSidebar();
+
+}
+
+
+// ACCOUNT TAB CLICK EVENTS
+
+accountTabs.forEach(button => {
 
     button.addEventListener("click", () => {
 
-        const tab = button.dataset.accountTab;
-
-        document.querySelectorAll("[data-account-tab]").forEach(item => {
-
-            item.classList.toggle("active", item === button);
-
-        });
-
-        document.querySelectorAll(".account-panel").forEach(panel => {
-
-            panel.classList.remove("active");
-
-        });
-
-        document.getElementById(`account-${tab}`)?.classList.add("active");
+        showAccountSection(button.dataset.accountTab);
 
     });
 
 });
 
 
-// Quick navigation buttons
+// QUICK NAVIGATION BUTTONS
 
-document.querySelectorAll("[data-account-open]").forEach(button => {
+document.querySelectorAll(
+    "#account [data-account-open]"
+).forEach(button => {
 
     button.addEventListener("click", () => {
 
-        const tab = button.dataset.accountOpen;
-
-        document.querySelector(
-            `[data-account-tab="${tab}"]`
-        )?.click();
+        showAccountSection(button.dataset.accountOpen);
 
     });
 
 });
+
+
+// MOBILE SIDEBAR TOGGLE
+
+if (accountBurger) {
+
+    accountBurger.addEventListener("click", () => {
+
+        const isOpen =
+            accountSidebar?.classList.contains("open");
+
+        if (isOpen) {
+
+            closeAccountSidebar();
+
+        } else {
+
+            openAccountSidebar();
+
+        }
+
+    });
+
+}
+
+
+// CLOSE SIDEBAR WHEN OVERLAY IS CLICKED
+
+if (accountOverlay) {
+
+    accountOverlay.addEventListener("click", closeAccountSidebar);
+
+}
+
+
+// CLOSE SIDEBAR WHEN ESCAPE IS PRESSED
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+        closeAccountSidebar();
+
+    }
+
+});
+
 
 
 // ========================================
@@ -535,61 +736,140 @@ async function loadClientProfile(user) {
 }
 
 
-// ========================================
+
 // 14. LOAD CLIENT PORTAL DATA
-// ========================================
 
 async function loadClientPortal(user) {
 
     if (!user) return;
 
-    // Load profile
+    
+    // LOAD CLIENT PROFILE
+
 
     const profile = await loadClientProfile(user);
 
 
-    // Fill profile form
+    
+    // CLIENT INFORMATION
 
-    const profileName = document.getElementById("profile-name");
+    const displayName =
+        profile.full_name ||
+        user.user_metadata?.full_name ||
+        user.email ||
+        "Client";
 
-    const profileEmail = document.getElementById("profile-email");
+    const firstName = displayName.trim().split(/\s+/)[0];
 
-    const profilePhone = document.getElementById("profile-phone");
+    const initials = displayName
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(name => name.charAt(0).toUpperCase())
+        .join("") || "C";
 
-    const profileCompany = document.getElementById("profile-company");
+
+    // Sidebar name
+
+    const accountUserName =
+        document.getElementById("account-user-name");
+
+    if (accountUserName) {
+        accountUserName.textContent = displayName;
+    }
+
+
+    // Sidebar email
+
+    const accountEmail =
+        document.getElementById("account-email");
+
+    if (accountEmail) {
+        accountEmail.textContent = user.email || "";
+    }
+
+
+    // Header name
+
+    const headerName =
+        document.getElementById("meName");
+
+    if (headerName) {
+        headerName.textContent = displayName;
+    }
+
+
+    // Avatar initials
+
+    const avatar =
+        document.getElementById("avatar");
+
+    if (avatar) {
+        avatar.textContent = initials;
+    }
+
+
+    // Welcome heading
+
+    const welcome =
+        document.getElementById("welcome");
+
+    if (welcome) {
+        welcome.textContent = `Welcome back, ${firstName}!`;
+    }
+
+
+    // Welcome description
+
+    const heroText =
+        document.getElementById("heroText");
+
+    if (heroText) {
+
+        heroText.textContent =
+            "Your OTIMO NEXUS workspace is ready. Track your projects, manage requests and stay updated.";
+
+    }
+
+    // FILL PROFILE FORM
+
+
+    const profileName =
+        document.getElementById("profile-name");
+
+    const profileEmail =
+        document.getElementById("profile-email");
+
+    const profilePhone =
+        document.getElementById("profile-phone");
+
+    const profileCompany =
+        document.getElementById("profile-company");
 
 
     if (profileName) {
-
-        profileName.value =
-            profile.full_name ||
-            user.user_metadata?.full_name ||
-            "";
-
+        profileName.value = profile.full_name || "";
     }
 
     if (profileEmail) {
-
         profileEmail.value = user.email || "";
-
     }
 
     if (profilePhone) {
-
         profilePhone.value = profile.phone || "";
-
     }
 
     if (profileCompany) {
-
         profileCompany.value = profile.company || "";
-
     }
 
 
-    // Load client's projects
+    
+    // LOAD CLIENT PROJECTS
+    
 
-    const { data: projects, error: projectError } =
+    const { data: projectData, error: projectError } =
         await supabaseClient
 
             .from("projects")
@@ -598,12 +878,17 @@ async function loadClientPortal(user) {
 
             .order("created_at", { ascending: false });
 
+
     if (projectError) throw projectError;
 
+    const projects = projectData || [];
 
-    // Load client's service requests
 
-    const { data: requests, error: requestError } =
+    
+    // LOAD CLIENT SERVICE REQUESTS
+
+
+    const { data: requestData, error: requestError } =
         await supabaseClient
 
             .from("service_requests")
@@ -612,7 +897,23 @@ async function loadClientPortal(user) {
 
             .order("created_at", { ascending: false });
 
+
     if (requestError) throw requestError;
+
+    const requests = requestData || [];
+
+
+    
+    // STATUS HELPER
+    
+
+    function formatAccountStatus(status) {
+
+        return String(status || "pending")
+            .replace(/_/g, " ")
+            .replace(/\b\w/g, letter => letter.toUpperCase());
+
+    }
 
 
     // ====================================
@@ -621,40 +922,78 @@ async function loadClientPortal(user) {
 
     const total = projects.length;
 
-    const active = projects.filter(project =>
-        project.status === "in_progress"
-    ).length;
+    const activeProjects = projects.filter(project =>
+
+        String(project.status).toLowerCase() === "in_progress"
+
+    );
 
     const completed = projects.filter(project =>
-        project.status === "completed"
+
+        String(project.status).toLowerCase() === "completed"
+
     ).length;
 
     const pending = requests.filter(request =>
-        request.status === "pending"
+
+        String(request.status).toLowerCase() === "pending"
+
     ).length;
 
 
-    const totalElement = document.getElementById("total-projects");
+    // Total projects
 
-    const activeElement = document.getElementById("active-projects");
+    const totalElement =
+        document.getElementById("total-projects");
 
-    const completedElement = document.getElementById("completed-projects");
-
-    const pendingElement = document.getElementById("pending-requests");
-
-
-    if (totalElement) totalElement.textContent = total;
-
-    if (activeElement) activeElement.textContent = active;
-
-    if (completedElement) completedElement.textContent = completed;
-
-    if (pendingElement) pendingElement.textContent = pending;
+    if (totalElement) {
+        totalElement.textContent = total;
+    }
 
 
-    // ====================================
-    // DISPLAY CLIENT PROJECTS
-    // ====================================
+    // Active projects
+
+    const activeElement =
+        document.getElementById("active-projects");
+
+    if (activeElement) {
+        activeElement.textContent = activeProjects.length;
+    }
+
+
+    // Completed projects
+
+    const completedElement =
+        document.getElementById("completed-projects");
+
+    if (completedElement) {
+        completedElement.textContent = completed;
+    }
+
+
+    // Pending requests
+
+    const pendingElement =
+        document.getElementById("pending-requests");
+
+    if (pendingElement) {
+        pendingElement.textContent = pending;
+    }
+
+
+    // Request notification count
+
+    const requestBadge =
+        document.getElementById("n-req");
+
+    if (requestBadge) {
+        requestBadge.textContent = pending;
+    }
+
+
+    
+    // DISPLAY ALL CLIENT PROJECTS
+
 
     const projectList =
         document.getElementById("client-project-list");
@@ -670,21 +1009,27 @@ async function loadClientPortal(user) {
                     Math.max(0, Number(project.progress) || 0)
                 );
 
+                const status = formatAccountStatus(project.status);
+
                 return `
 
                     <div class="account-list-item">
 
                         <div class="account-list-top">
 
-                            <h4>${escapeHTML(project.project_name)}</h4>
+                            <h4>
+                                ${escapeHTML(project.project_name || "Untitled Project")}
+                            </h4>
 
                             <span class="account-status">
-                                ${escapeHTML(project.status.replaceAll("_", " "))}
+                                ${escapeHTML(status)}
                             </span>
 
                         </div>
 
-                        <p>${escapeHTML(project.service_type || "Project")}</p>
+                        <p>
+                            ${escapeHTML(project.service_type || "Project")}
+                        </p>
 
                         <div class="account-progress">
 
@@ -724,46 +1069,62 @@ async function loadClientPortal(user) {
 
 
     // ====================================
-    // DISPLAY SERVICE REQUESTS
+    // OVERVIEW: ACTIVE PROJECT PREVIEW
     // ====================================
 
-    const requestList =
-        document.getElementById("client-request-list");
+    const overviewProjects =
+        document.getElementById("ov-projects");
 
-    if (requestList) {
+    if (overviewProjects) {
 
-        requestList.innerHTML = requests.length
+        overviewProjects.innerHTML = activeProjects.length
 
-            ? requests.map(request => `
+            ? activeProjects.slice(0, 3).map(project => {
 
-                <div class="account-list-item">
+                const progress = Math.min(
+                    100,
+                    Math.max(0, Number(project.progress) || 0)
+                );
 
-                    <div class="account-list-top">
+                return `
 
-                        <h4>${escapeHTML(request.title)}</h4>
+                    <div class="account-list-item">
 
-                        <span class="account-status">
-                            ${escapeHTML(request.status.replaceAll("_", " "))}
-                        </span>
+                        <div class="account-list-top">
+
+                            <h4>
+                                ${escapeHTML(project.project_name || "Untitled Project")}
+                            </h4>
+
+                            <span class="account-status">
+                                In Progress
+                            </span>
+
+                        </div>
+
+                        <p>
+                            ${escapeHTML(project.service_type || "Project")}
+                        </p>
+
+                        <div class="account-progress">
+
+                            <span style="width:${progress}%"></span>
+
+                        </div>
+
+                        <p>${progress}% complete</p>
 
                     </div>
 
-                    <p>${escapeHTML(request.service_type)}</p>
+                `;
 
-                    <p>${escapeHTML(request.description)}</p>
-
-                    <p>
-                        Submitted: ${formatDate(request.created_at)}
-                    </p>
-
-                </div>
-
-            `).join("")
+            }).join("")
 
             : `
 
                 <p class="account-empty">
-                    You have not submitted any requests yet.
+                    You currently have no active projects.
+                    Your ongoing projects will appear here.
                 </p>
 
             `;
@@ -772,8 +1133,81 @@ async function loadClientPortal(user) {
 
 
     // ====================================
-    // DISPLAY RECENT ACTIVITY
+    // DISPLAY SERVICE REQUESTS
     // ====================================
+
+   
+const requestList =
+    document.getElementById("client-request-list");
+
+if (requestList) {
+
+    requestList.innerHTML = requests.length
+
+        ? requests.map(request => `
+
+            <details class="account-list-item account-request-item">
+
+                <summary class="account-request-summary">
+
+                    <div class="account-list-top">
+
+                        <h4>
+                            ${escapeHTML(request.title || "Untitled Request")}
+                        </h4>
+
+                        <span class="account-status">
+                            ${escapeHTML(formatAccountStatus(request.status))}
+                        </span>
+
+                    </div>
+
+                </summary>
+
+                <div class="account-request-details">
+
+                    <p>
+                        <strong>Service:</strong>
+                        ${escapeHTML(request.service_type || "Service Request")}
+                    </p>
+
+                    <p>
+                        <strong>Message:</strong>
+                    </p>
+
+                    <p>
+                        ${escapeHTML(
+                            request.description ||
+                            "No additional message provided."
+                        )}
+                    </p>
+
+                    <p>
+                        <strong>Submitted:</strong>
+                        ${formatDate(request.created_at)}
+                    </p>
+
+                </div>
+
+            </details>
+
+        `).join("")
+
+        : `
+
+            <p class="account-empty">
+                You have not submitted any service requests yet.
+            </p>
+
+        `;
+
+}
+
+
+
+
+    // DISPLAY RECENT ACTIVITY
+
 
     const activityList =
         document.getElementById("account-activity");
@@ -784,7 +1218,7 @@ async function loadClientPortal(user) {
 
             ...projects.map(item => ({
 
-                title: item.project_name,
+                title: item.project_name || "Untitled Project",
                 type: "Project",
                 status: item.status,
                 date: item.created_at
@@ -793,7 +1227,7 @@ async function loadClientPortal(user) {
 
             ...requests.map(item => ({
 
-                title: item.title,
+                title: item.title || "Untitled Request",
                 type: "Service Request",
                 status: item.status,
                 date: item.created_at
@@ -818,7 +1252,7 @@ async function loadClientPortal(user) {
                         <h4>${escapeHTML(item.title)}</h4>
 
                         <span class="account-status">
-                            ${escapeHTML(item.status.replaceAll("_", " "))}
+                            ${escapeHTML(formatAccountStatus(item.status))}
                         </span>
 
                     </div>
@@ -841,13 +1275,19 @@ async function loadClientPortal(user) {
             `;
 
     }
+     // LOAD BOOKINGS, PAYMENTS AND MESSAGES
+
+    await loadClientRecords(user);
+
+
 
 }
 
 
-// ========================================
+
+
+
 // 15. SUBMIT CLIENT SERVICE REQUEST
-// ========================================
 
 const clientRequestForm =
     document.getElementById("client-request-form");
@@ -858,13 +1298,47 @@ if (clientRequestForm) {
 
         event.preventDefault();
 
-        if (!currentUser) return;
+        // CHECK AUTHENTICATION
+
+        if (!currentUser) {
+
+            showAccountMessage(
+                "request-message",
+                "Please sign in to submit a service request.",
+                "error"
+            );
+
+            return;
+        }
+
+        // VALIDATE REQUIRED FIELDS
+
+        const serviceType =
+            document.getElementById("request-service").value.trim();
+
+        const requestTitle =
+            document.getElementById("request-title").value.trim();
+
+        const requestDescription =
+            document.getElementById("request-description").value.trim();
+
+        if (!serviceType || !requestTitle || !requestDescription) {
+
+            showAccountMessage(
+                "request-message",
+                "Please fill in all required fields before submitting.",
+                "error"
+            );
+
+            return;
+        }
+
+        // SUBMIT REQUEST
 
         const submitButton =
             document.getElementById("request-submit");
 
         submitButton.disabled = true;
-
         submitButton.textContent = "Submitting...";
 
         try {
@@ -877,54 +1351,39 @@ if (clientRequestForm) {
 
                     user_id: currentUser.id,
 
-                    service_type:
-                        document.getElementById("request-service").value,
+                    service_type: serviceType,
 
-                    title:
-                        document.getElementById("request-title").value.trim(),
+                    title: requestTitle,
 
-                    description:
-                        document.getElementById("request-description").value.trim()
+                    description: requestDescription
 
                 });
 
             if (error) throw error;
 
-
             clientRequestForm.reset();
 
             showAccountMessage(
-
                 "request-message",
-
                 "Your request has been submitted successfully!",
-
                 "success"
-
             );
 
-
             await loadClientPortal(currentUser);
-
 
         } catch (error) {
 
             console.error("Request submission error:", error);
 
             showAccountMessage(
-
                 "request-message",
-
                 error.message || "Unable to submit your request.",
-
                 "error"
-
             );
 
         } finally {
 
             submitButton.disabled = false;
-
             submitButton.textContent = "Submit Request";
 
         }
@@ -934,9 +1393,9 @@ if (clientRequestForm) {
 }
 
 
-// ========================================
+
 // 16. UPDATE CLIENT PROFILE
-// ========================================
+
 
 const clientProfileForm =
     document.getElementById("client-profile-form");
@@ -1057,14 +1516,422 @@ if (clientProfileForm) {
 }
 
 
-// ========================================
-// 17. CHECK AUTHENTICATION SESSION
-// ========================================
 
 
-// ========================================
-// 17. CHECK AUTHENTICATION SESSION
-// ========================================
+
+
+
+// 17. LOAD CLIENT BOOKINGS, PAYMENTS AND MESSAGE
+
+async function loadClientRecords(user) {
+
+    if (!user) return;
+
+        function formatAccountStatus(status) {
+
+        return String(status || "pending")
+            .replace(/_/g, " ")
+            .replace(/\b\w/g, letter => letter.toUpperCase());
+
+    }
+
+    try {
+
+        // ----------------------------------------------------
+        // LOAD CLIENT BOOKINGS
+        // ----------------------------------------------------
+
+        const { data: bookingData, error: bookingError } =
+            await supabaseClient
+                .from("bookings")
+                .select("*")
+                .eq("client_id", user.id)
+                .order("created_at", { ascending: false });
+
+        if (bookingError) throw bookingError;
+
+        const bookings = bookingData || [];
+
+        const bookingList =
+            document.getElementById("client-booking-list");
+
+        if (bookingList) {
+
+            bookingList.innerHTML = bookings.length
+
+                ? bookings.map(booking => `
+
+                    <div class="account-list-item">
+
+                        <div class="account-list-top">
+
+                            <h4>
+                                ${escapeHTML(booking.customer_name || "Booking")}
+                            </h4>
+
+                            <span class="account-status">
+                                ${escapeHTML(formatAccountStatus(booking.status))}
+                            </span>
+
+                        </div>
+
+                        <p>
+                            <strong>Date:</strong>
+                            ${formatDate(booking.booking_date)}
+                        </p>
+
+                        <p>
+                            <strong>Time:</strong>
+                            ${escapeHTML(booking.booking_time || "Not specified")}
+                        </p>
+
+                        <p>
+                            <strong>Service ID:</strong>
+                            ${escapeHTML(booking.service_id || "Not specified")}
+                        </p>
+
+                        <p>
+                            ${escapeHTML(booking.message || "")}
+                        </p>
+
+                    </div>
+
+                `).join("")
+
+                : `
+                    <p class="account-empty">
+                        You have no bookings yet.
+                    </p>
+                `;
+        }
+
+
+        // ----------------------------------------------------
+        // LOAD CLIENT PROJECT IDS FOR PAYMENTS
+        // ----------------------------------------------------
+
+        const { data: projectData, error: projectError } =
+            await supabaseClient
+                .from("projects")
+                .select("id");
+
+        if (projectError) throw projectError;
+
+        const projectIds = (projectData || [])
+            .map(project => project.id);
+
+
+        // ----------------------------------------------------
+        // LOAD CLIENT PAYMENTS
+        // ----------------------------------------------------
+
+        let payments = [];
+
+        if (projectIds.length > 0) {
+
+            const { data: paymentData, error: paymentError } =
+                await supabaseClient
+                    .from("payments")
+                    .select("*")
+                    .in("project_id", projectIds)
+                    .order("created_at", { ascending: false });
+
+            if (paymentError) throw paymentError;
+
+            payments = paymentData || [];
+        }
+
+        const paymentList =
+            document.getElementById("client-payment-list");
+
+        if (paymentList) {
+
+            paymentList.innerHTML = payments.length
+
+                ? payments.map(payment => `
+
+                    <div class="account-list-item">
+
+                        <div class="account-list-top">
+
+                            <h4>
+                                Payment #${escapeHTML(payment.id.slice(0, 8))}
+                            </h4>
+
+                            <span class="account-status">
+                                ${escapeHTML(formatAccountStatus(payment.status))}
+                            </span>
+
+                        </div>
+
+                        <p>
+                            <strong>Amount:</strong>
+                            ${Number(payment.amount || 0).toLocaleString("en-KE")}
+                        </p>
+
+                        <p>
+                            <strong>Payment Date:</strong>
+                            ${formatDate(payment.payment_date)}
+                        </p>
+
+                        <p>
+                            <strong>Method:</strong>
+                            ${escapeHTML(payment.method || "Not specified")}
+                        </p>
+
+                        <p>
+                            <strong>Reference:</strong>
+                            ${escapeHTML(payment.reference || "Not provided")}
+                        </p>
+
+                    </div>
+
+                `).join("")
+
+                : `
+                    <p class="account-empty">
+                        No payment records are available yet.
+                    </p>
+                `;
+        }
+
+
+        // ----------------------------------------------------
+        // LOAD CLIENT MESSAGES
+        // ----------------------------------------------------
+
+        const { data: messageData, error: messageError } =
+            await supabaseClient
+                .from("messages")
+                .select("*")
+                .eq("client_id", user.id)
+                .order("created_at", { ascending: false });
+
+        if (messageError) throw messageError;
+
+        const messages = messageData || [];
+
+        const messageList =
+            document.getElementById("client-message-list");
+
+        if (messageList) {
+
+            messageList.innerHTML = messages.length
+
+                ? messages.map(message => `
+
+                    <div class="account-list-item">
+
+                        <div class="account-list-top">
+
+                            <h4>
+                                ${escapeHTML(message.subject || "Message")}
+                            </h4>
+
+                            <span class="account-status">
+                                ${message.is_read ? "Read" : "Unread"}
+                            </span>
+
+                        </div>
+
+                        <p>
+                            <strong>From:</strong>
+                            ${escapeHTML(message.sender_name || "Unknown")}
+                        </p>
+
+                        <p>
+                            ${escapeHTML(message.message || "")}
+                        </p>
+
+                        <p>
+                            <strong>Received:</strong>
+                            ${formatDate(message.created_at)}
+                        </p>
+
+                    </div>
+
+                `).join("")
+
+                : `
+                    <p class="account-empty">
+                        You have no messages yet.
+                    </p>
+                `;
+        }
+
+
+        // ----------------------------------------------------
+        // UPDATE UNREAD MESSAGE COUNT
+        // ----------------------------------------------------
+
+        const unreadMessages =
+            messages.filter(message => !message.is_read).length;
+
+        const messageBadge =
+            document.getElementById("n-msg");
+
+        if (messageBadge) {
+
+            messageBadge.textContent = unreadMessages;
+
+            messageBadge.style.display =
+                unreadMessages > 0 ? "" : "none";
+        }
+
+
+    } catch (error) {
+
+        console.error("Client records loading error:", error);
+
+    }
+}
+
+
+
+
+
+
+
+ 
+
+// ============================================================
+// 18. DARK / LIGHT THEME TOGGLE
+// ============================================================
+
+const accountThemeButton =
+    document.getElementById("theme");
+
+const lightThemePreference =
+    document.getElementById("p-light");
+
+const accountSection =
+    document.getElementById("account");
+
+
+// CURRENT THEME
+
+let currentAccountTheme = "dark";
+
+try {
+
+    currentAccountTheme =
+        localStorage.getItem("otimo-account-theme") || "dark";
+
+} catch (error) {
+
+    console.warn("Unable to read saved theme:", error);
+
+}
+
+
+// APPLY THE SELECTED THEME
+
+function setAccountTheme(theme) {
+
+    currentAccountTheme =
+        theme === "light" ? "light" : "dark";
+
+
+    // APPLY THEME TO ACCOUNT PORTAL
+
+    if (accountSection) {
+
+        accountSection.setAttribute(
+            "data-theme",
+            currentAccountTheme
+        );
+
+    }
+
+
+    // SYNCHRONIZE PROFILE PREFERENCE CHECKBOX
+
+    if (lightThemePreference) {
+
+        lightThemePreference.checked =
+            currentAccountTheme === "light";
+
+    }
+
+
+    // UPDATE THEME BUTTON ACCESSIBILITY
+
+    if (accountThemeButton) {
+
+        accountThemeButton.setAttribute(
+            "aria-pressed",
+            currentAccountTheme === "light"
+        );
+
+        accountThemeButton.setAttribute(
+            "aria-label",
+            currentAccountTheme === "light"
+                ? "Switch to dark theme"
+                : "Switch to light theme"
+        );
+
+    }
+
+
+    // SAVE THE SELECTED THEME
+
+    try {
+
+        localStorage.setItem(
+            "otimo-account-theme",
+            currentAccountTheme
+        );
+
+    } catch (error) {
+
+        console.warn("Unable to save theme:", error);
+
+    }
+
+}
+
+
+// HEADER THEME BUTTON
+
+if (accountThemeButton) {
+
+    accountThemeButton.addEventListener("click", () => {
+
+        setAccountTheme(
+            currentAccountTheme === "dark"
+                ? "light"
+                : "dark"
+        );
+
+    });
+
+}
+
+
+// PROFILE LIGHT THEME CHECKBOX
+
+if (lightThemePreference) {
+
+    lightThemePreference.addEventListener("change", () => {
+
+        setAccountTheme(
+            lightThemePreference.checked
+                ? "light"
+                : "dark"
+        );
+
+    });
+
+}
+
+
+// RESTORE SAVED THEME
+
+setAccountTheme(currentAccountTheme);
+
+
+// 19. CHECK AUTHENTICATION SESSION
+
 
 async function initializeAuthentication() {
 
@@ -1181,9 +2048,9 @@ async function initializeAuthentication() {
 }
 
 
-// ========================================
-// 18. AUTHENTICATION STATE CHANGES
-// ========================================
+
+// 20. AUTHENTICATION STATE CHANGES
+
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
 
@@ -1211,9 +2078,8 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 });
 
 
-// ========================================
-// 19. SIGN OUT
-// ========================================
+
+// 21. SIGN OUT
 
 const logoutButton =
     document.getElementById("logout-button");
@@ -1253,16 +2119,16 @@ if (logoutButton) {
 }
 
 
-// ========================================
-// 20. INITIALIZE WEBSITE
-// ========================================
+
+// 22. INITIALIZE WEBSITE
+
 
 initializeAuthentication();
 
 
-// ========================================
-// 21. AUTOMATIC COPYRIGHT YEAR
-// ========================================
+
+// 23. AUTOMATIC COPYRIGHT YEAR
+
 
 const yearElement = document.getElementById("year");
 
@@ -1273,9 +2139,8 @@ if (yearElement) {
 }
 
 
-// ========================================
-// 22. BOOKING FORM - FORMSPREE
-// ========================================
+
+// 24. BOOKING FORM - FORMSPREE
 
 const bookingForm =
     document.getElementById("booking-form");
