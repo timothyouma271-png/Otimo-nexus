@@ -1,8 +1,6 @@
 
-/* =========================================
-   OTIMO NEXUS | ACCOUNT AUTHENTICATION
-   Supabase Authentication
-========================================= */
+/*OTIMO NEXUS | ACCOUNT AUTHENTICATION
+   Supabase Authentication */
 
 
 // 1. SUPABASE CONFIGURATION
@@ -162,9 +160,9 @@ function setLoading(loading, text = "") {
 
 
 
-// ============================================================
+
 // 9. ROLE-BASED REDIRECTION
-// ============================================================
+
 
 let redirecting = false;
 
@@ -442,9 +440,9 @@ function validateForm() {
 }
 
 
-// ============================================================
+//
 // 14. CREATE ACCOUNT / SIGN IN
-// ============================================================
+//
 
 authForm.addEventListener("submit", async event => {
 
@@ -513,9 +511,9 @@ authForm.addEventListener("submit", async event => {
 
         }
 
-        // ========================================
+        
         // SIGN IN EXISTING ACCOUNT
-        // ========================================
+    
 
         else {
 
