@@ -1,7 +1,5 @@
 
-/* =========================================
-   OTIMO NEXUS | USER AUTHENTICATION GUARD
-========================================= */
+/*OTIMO NEXUS | USER AUTHENTICATION GUARD*/
 
 const SUPABASE_URL = "https://osqhorboswvjbevodlvu.supabase.co";
 
