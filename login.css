@@ -1,7 +1,7 @@
-/* ========================================
+/*
    OTIMO NEXUS | ACCOUNT ACCESS
    One screen, no page scrolling
-======================================== */
+*/
 
 :root {
     --bg: #050914;
@@ -610,9 +610,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-
 }
 
 
-/* =========================================================
+/* 
    LOGO BEHIND THE LOGIN CREDENTIALS
-========================================================= */
+ */
 .auth-panel { position: relative; overflow: hidden; }
 
 .logo-backdrop {
@@ -678,9 +678,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-
 .auth-footer { color: #b4c1da; }
 
 
-/* =========================================================
+/* 
    ONE DESIGN FOR EVERY SCREEN (the mobile layout, centered)
-========================================================= */
+ */
 .auth-layout {
     grid-template-columns: 1fr;
     max-width: 480px;
@@ -704,10 +704,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-
     .auth-panel { padding: 34px 20px 28px; }
 }
 
-/* =========================================================
+/* 
    DESKTOP RESPONSIVE IMPROVEMENTS
    OTIMO NEXUS ACCOUNT ACCESS
-========================================================= */
+*/
 
 /* Desktop and larger screens */
 @media (min-width: 761px) {
