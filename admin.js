@@ -1,12 +1,10 @@
 
-/* ============================================================
-   OTIMO NEXUS ADMIN
-   ============================================================ */
+/* OTIMO NEXUS ADMIN */
 
 
-// ============================================================
+
 // 1. HELPERS, UTILITIES AND SUPABASE CONFIGURATION
-// ============================================================
+
 
 
 // DOM SELECTORS
@@ -121,10 +119,8 @@ const chip = status => {
     `;
 };
 
-
-// ============================================================
 // SUPABASE CONFIGURATION
-// ============================================================
+// 
 
 const SUPABASE_URL =
     "https://osqhorboswvjbevodlvu.supabase.co";
@@ -135,9 +131,9 @@ const SUPABASE_KEY =
 const { createClient } = supabase;
 
 
-// ============================================================
+// 
 // SHARED AUTH SESSION STORAGE
-// ============================================================
+
 
 const adminAuthStorage = {
 
@@ -174,10 +170,8 @@ const adminAuthStorage = {
 
 };
 
-
-// ============================================================
 // INITIALIZE SUPABASE
-// ============================================================
+//
 
 const supabaseClient = createClient(
     SUPABASE_URL,
@@ -196,12 +190,10 @@ const supabaseClient = createClient(
 // AUTHENTICATED ADMIN DETAILS
 
 let currentUser = null;
-let adminProfile = null;
+let adminProfile 
 
-
-// ============================================================
 // 2. APPLICATION DATA — LOADED FROM SUPABASE
-// ============================================================
+// 
 
 
 // All arrays start empty.
@@ -229,33 +221,31 @@ let first = true;
 
 let sel = 0;
 
-let current = "overview";
+let current = "overview"
 
-
-// ============================================================
 // 3. DATA LOOKUP AND NOTIFICATION HELPERS
-// ============================================================
+//
 
 
-// ------------------------------------------------------------
+// 
 // CLIENT LOOKUP
-// ------------------------------------------------------------
+
 
 const cN = id =>
     clients.find(c => c.id === id)?.name || "Unknown client";
 
 
-// ------------------------------------------------------------
+// 
 // SERVICE LOOKUP
-// ------------------------------------------------------------
+// 
 
 const sN = id =>
     services.find(s => s.id === id)?.name || "Unknown service";
 
 
-// ------------------------------------------------------------
+// 
 // PROJECT PAYMENT CALCULATIONS
-// ------------------------------------------------------------
+// 
 
 
 // Only payments marked as received count as money collected.
@@ -275,7 +265,7 @@ const paid = projectId =>
 
 // ------------------------------------------------------------
 // OUTSTANDING PROJECT BALANCE
-// ------------------------------------------------------------
+// 
 
 
 // Contract value minus payments already received.
@@ -3840,9 +3830,9 @@ $("#project-modal").onclick = e => {
 
 $("#analytics-period").onchange = renderCharts;
 
-// ============================================================
+// 
 // 16. SETTINGS AND INTERFACE EVENTS
-// ============================================================
+//
 
 $("#mark-all-read").onclick = () => {
     notes.forEach(n => n.read = true);
@@ -3884,9 +3874,9 @@ $("#cmd").onclick = e => {
     if (e.target.id == "cmd") closeCmd();
 };
 
-// ============================================================
+// 
 // 17. KEYBOARD SHORTCUTS
-// ============================================================
+// 
 
 document.addEventListener("keydown", e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() == "k") {
@@ -3920,9 +3910,8 @@ document.addEventListener("keydown", e => {
     }
 });
 
-// ============================================================
 // 18. THEME MANAGEMENT
-// ============================================================
+// 
 
 function setTheme(light) {
     document.documentElement.dataset.theme = light ? "light" : "dark";
@@ -3953,9 +3942,9 @@ $("#save-settings").onclick = () => {
     toast("Settings saved");
 };
 
-// ============================================================
+//
 // 19. WINDOW EVENTS AND CLOCK
-// ============================================================
+// 
 
 window.addEventListener("hashchange", () =>
     show(location.hash.slice(1))
@@ -3964,11 +3953,10 @@ window.addEventListener("hashchange", () =>
 setInterval(() =>
     $("#clock").textContent = new Date().toLocaleString("en-GB"),
     1000
-);
+)
 
-// ============================================================
 // 20. INITIALIZATION
-// ============================================================
+// 
 
 $("#footer-year").textContent = new Date().getFullYear();
 
@@ -3980,9 +3968,9 @@ try {
 } catch (_) {}
 
 
-// ============================================================
+// 
 // INITIALIZE ADMIN DASHBOARD
-// ============================================================
+//
 
 async function initializeAdminDashboard() {
 
